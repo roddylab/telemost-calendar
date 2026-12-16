@@ -56,9 +56,15 @@ struct ContentView: View {
 }
 
 private struct Header: View {
+    /// Read from the bundle itself: `NSApp.applicationIconImage` comes from the system icon cache,
+    /// which can keep showing an older icon after an update until macOS refreshes it.
+    @MainActor private static let icon: NSImage =
+        Bundle.main.url(forResource: "AppIcon", withExtension: "icns").flatMap(NSImage.init(contentsOf:))
+        ?? NSApp.applicationIconImage
+
     var body: some View {
         HStack(spacing: 14) {
-            Image(nsImage: NSApp.applicationIconImage)
+            Image(nsImage: Self.icon)
                 .resizable()
                 .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: 2) {
