@@ -1,16 +1,15 @@
 // Скопируйте в Config/Local.xcconfig и впишите свои значения.
 // Local.xcconfig в .gitignore: ничего отсюда не попадёт в репозиторий.
 
-// client_id своего OAuth-приложения с oauth.yandex.ru (право telemost-api:conferences.create).
-YANDEX_CLIENT_ID = 0123456789abcdef0123456789abcdef
+// Своя команда разработчика: Team ID со страницы Membership на developer.apple.com.
+DEVELOPMENT_TEAM = ABCDE12345
 
-// Тот же Redirect URI, что в настройках OAuth-приложения.
-// YANDEX_REDIRECT_URI = https:/$()/oauth.yandex.ru/verification_code
+// Сборка без профиля обеспечения: токен хранится в файле в контейнере группы приложений,
+// а не в общей Связке ключей. Уберите строку, если Xcode может выпустить профиль для ваших идентификаторов.
+TM_KEYCHAIN_SHARING = NO
 
-// Для форка: своя команда разработчика и свои идентификаторы.
-// DEVELOPMENT_TEAM = ABCDE12345
+// Для форка: свои идентификаторы и своё OAuth-приложение с oauth.yandex.ru
+// (Redirect URI telemostcal://oauth, право telemost-api:conferences.create).
+// Без этих строк используется общий client_id из Shared.xcconfig.
 // BUNDLE_ID_BASE = com.example.telemost-calendar
-
-// Нет профиля обеспечения (или аккаунт разработчика не может его выпустить): сборка без
-// общей Связки ключей, токен хранится в файле в контейнере группы приложений.
-// TM_KEYCHAIN_SHARING = NO
+// YANDEX_CLIENT_ID = 0123456789abcdef0123456789abcdef
