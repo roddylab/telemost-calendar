@@ -34,7 +34,8 @@ spctl -a -t open --context context:primary-signature -vv "$DMG"
 MOUNT=$(mktemp -d)
 hdiutil attach -nobrowse -readonly -mountpoint "$MOUNT" "$DMG" >/dev/null
 trap 'hdiutil detach "$MOUNT" -quiet || true' EXIT
-spctl -a -t exec -vv "$MOUNT/TelemostCalendar.app"
+APP=$(find "$MOUNT" -maxdepth 1 -name "*.app" -print -quit)
+spctl -a -t exec -vv "$APP"
 
 (cd "$(dirname "$DMG")" && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")
 echo "==> Готово"

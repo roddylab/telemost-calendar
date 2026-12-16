@@ -41,12 +41,6 @@ struct ContentView: View {
                             .textSelection(.enabled)
                     }
                 }
-
-                #if DEBUG
-                Section("Debug") {
-                    Toggle("Test link without Yandex", isOn: $model.debugFakeConference)
-                }
-                #endif
             }
             .formStyle(.grouped)
             .scrollDisabled(true)
@@ -84,13 +78,9 @@ private struct Header: View {
             Image(nsImage: Self.icon)
                 .resizable()
                 .frame(width: 48, height: 48)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Telemost for Calendar")
-                    .font(.title2.weight(.semibold))
-                Text("Unofficial app, not affiliated with Yandex.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
+            Text(AppInfo.name)
+                .font(.title3.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -175,46 +165,15 @@ private struct SignedInSections: View {
                 Spacer()
                 Button("Sign Out") { Task { await model.signOut() } }
             }
-        }
-
-        Section {
             Picker("Waiting room", selection: $model.waitingRoom) {
                 ForEach(AppModel.WaitingRoomChoice.allCases) { choice in
                     Text(choice.title).tag(choice)
                 }
             }
-        } header: {
-            Text("New meetings")
         } footer: {
-            Text("Calendar reads this setting every time you choose Yandex Telemost.")
+            Text("You can quit the app: Calendar creates meeting links even when it is not running.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
-        }
-
-        Section("How to use") {
-            Text("In Calendar, create an event, click the Location or Video Call field and choose Yandex Telemost. The event gets a new meeting link.")
-            HStack {
-                Button("Open Calendar") { model.openCalendar() }
-                Spacer()
-                if model.isCreatingMeeting {
-                    ProgressView().controlSize(.small)
-                }
-                Button("Create Test Meeting") { Task { await model.createTestMeeting() } }
-                    .disabled(model.isCreatingMeeting)
-            }
-            if let meeting = model.lastMeeting {
-                HStack {
-                    Link(meeting.joinURL.absoluteString, destination: meeting.joinURL)
-                        .textSelection(.enabled)
-                    Spacer()
-                    Button("Copy Link") { model.copyLastMeetingLink() }
-                }
-            }
-        }
-
-        Section {
-            Link("Manage access in your Yandex account", destination: AppLinks.yandexAccess)
-                .font(.callout)
         }
     }
 }

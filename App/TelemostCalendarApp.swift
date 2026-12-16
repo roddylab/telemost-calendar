@@ -7,7 +7,7 @@ struct TelemostCalendarApp: App {
     @StateObject private var model = AppModel()
 
     var body: some Scene {
-        Window(Text("Telemost for Calendar"), id: "main") {
+        Window(AppInfo.name, id: "main") {
             ContentView()
                 .environmentObject(model)
                 .frame(width: 520)
@@ -16,11 +16,11 @@ struct TelemostCalendarApp: App {
         .windowResizability(.contentSize)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About Telemost for Calendar") { AboutPanel.show() }
+                Button("About \(AppInfo.name)") { AboutPanel.show() }
             }
             CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .help) {
-                Link("Telemost for Calendar on GitHub", destination: AppLinks.repository)
+                Link("Source Code on GitHub", destination: AppLinks.repository)
             }
         }
     }
@@ -38,11 +38,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+enum AppInfo {
+    /// The localized name from InfoPlist.xcstrings, the same one Finder and the Dock show.
+    static let name: String =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Telemost"
+}
+
 enum AppLinks {
     static let repository = URL(string: "https://github.com/roddylab/telemost-calendar")!
-    static let troubleshooting = URL(string: "https://github.com/roddylab/telemost-calendar#неполадки")!
-    static let yandexAccess = URL(string: "https://id.yandex.ru/security/devices")!
-    static let business = URL(string: "https://360.yandex.ru/business/")!
 }
 
 enum AboutPanel {

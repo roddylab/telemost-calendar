@@ -5,16 +5,16 @@
       "comment" : "Name of the app in Finder and the Dock",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Telemost for Calendar" } },
-        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Телемост для Календаря" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yandex Telemost integration for macOS Calendar" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Интеграция Яндекс Телемост в календарь MacOS" } }
       }
     },
     "CFBundleName" : {
       "comment" : "Short name of the app in the menu bar",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Telemost for Calendar" } },
-        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Телемост для Календаря" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yandex Telemost integration for macOS Calendar" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Интеграция Яндекс Телемост в календарь MacOS" } }
       }
     },
     "NSHumanReadableCopyright" : {

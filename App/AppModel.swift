@@ -2,7 +2,7 @@ import AppKit
 import SystemConfiguration
 import TelemostKit
 
-/// The app's state: sign-in, settings and the test meeting.
+/// The app's state: sign-in and the waiting room setting.
 @MainActor
 final class AppModel: ObservableObject {
     enum Phase: Equatable {
@@ -36,14 +36,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var errorMessage: String?
     /// Why Calendar could not get a meeting, reported by the extension.
     @Published private(set) var calendarError: String?
-    @Published private(set) var lastMeeting: Conference?
-    @Published private(set) var isCreatingMeeting = false
     @Published var code = ""
     @Published var waitingRoom: WaitingRoomChoice {
         didSet { service.settings.waitingRoomLevel = waitingRoom.level }
-    }
-    @Published var debugFakeConference: Bool {
-        didSet { service.settings.debugFakeConference = debugFakeConference }
     }
 
     let configuration: TelemostConfiguration
@@ -56,7 +51,6 @@ final class AppModel: ObservableObject {
         self.configuration = configuration
         service = .live(configuration: configuration, requestTimeout: 15)
         waitingRoom = service.settings.waitingRoomLevel.map(WaitingRoomChoice.level) ?? .organizationDefault
-        debugFakeConference = service.settings.debugFakeConference
         accountName = service.settings.accountName
 
         Task { await reloadState() }
@@ -75,7 +69,7 @@ final class AppModel: ObservableObject {
         do {
             let tokens = try await service.tokens.currentTokens()
             let expired = tokens?.isExpired(at: Date()) ?? false
-            // Set by the extension or the test meeting when Yandex stopped accepting the token.
+            // Set by the extension when Yandex stopped accepting the token.
             let rejected = service.settings.authFailureAt != nil
             if tokens != nil, !expired, !rejected {
                 phase = .signedIn
@@ -193,42 +187,8 @@ final class AppModel: ObservableObject {
         service.settings.accountName = nil
         service.settings.authFailureAt = nil
         accountName = nil
-        lastMeeting = nil
         signInExpired = false
         phase = .signedOut
-    }
-
-    // MARK: Test meeting
-
-    func createTestMeeting() async {
-        errorMessage = nil
-        isCreatingMeeting = true
-        defer { isCreatingMeeting = false }
-        do {
-            #if DEBUG
-            if debugFakeConference {
-                lastMeeting = Conference(id: "00000000000000", joinURL: URL(string: "https://telemost.yandex.ru/j/00000000000000")!)
-                return
-            }
-            #endif
-            lastMeeting = try await service.createMeeting()
-        } catch {
-            show(error)
-            if (error as? TelemostError)?.requiresSignIn == true {
-                await reloadState()
-            }
-        }
-    }
-
-    func copyLastMeetingLink() {
-        guard let url = lastMeeting?.joinURL else { return }
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(url.absoluteString, forType: .string)
-    }
-
-    func openCalendar() {
-        let calendar = URL(fileURLWithPath: "/System/Applications/Calendar.app")
-        NSWorkspace.shared.openApplication(at: calendar, configuration: NSWorkspace.OpenConfiguration())
     }
 
     private func show(_ error: Error) {

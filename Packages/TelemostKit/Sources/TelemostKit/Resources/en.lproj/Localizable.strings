@@ -1,7 +1,7 @@
 /* Errors the user sees in Calendar and in the app */
-"error.notConfigured" = "This build of Telemost for Calendar has no Yandex application ID.";
-"error.notSignedIn" = "Sign in to Telemost for Calendar.";
-"error.reauthenticationRequired" = "Sign in to Telemost for Calendar again.";
+"error.notConfigured" = "This build has no Yandex application ID.";
+"error.notSignedIn" = "You are not signed in with Yandex.";
+"error.reauthenticationRequired" = "Your Yandex sign-in has expired or access was revoked.";
 "error.restrictedToOrganizations" = "Telemost meetings can only be created by Yandex 360 for Business accounts.";
 "error.accessDenied" = "Yandex denied access to Telemost.";
 "error.rateLimited" = "Too many requests to Telemost. Try again in a minute.";
@@ -15,7 +15,7 @@
 "error.cancelled" = "Sign-in was cancelled.";
 "error.keychain" = "Could not access the keychain.";
 "recovery.notConfigured" = "Set YANDEX_CLIENT_ID in Config/Local.xcconfig and rebuild.";
-"recovery.signIn" = "Open the Telemost for Calendar app and sign in with Yandex.";
+"recovery.signIn" = "Open the Yandex Telemost integration for macOS Calendar app and sign in with Yandex.";
 "recovery.business" = "Sign in with your work account of Yandex 360 for Business.";
 
 /* What the extension hands to Calendar */

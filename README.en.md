@@ -30,7 +30,7 @@
 
 ## How it works
 
-1. Open the Telemost for Calendar app and sign in with a Yandex 360 work account.
+1. Open the Yandex Telemost integration for macOS Calendar app and sign in with a Yandex 360 work account.
 2. In a Calendar event, click the camera icon in the Location or Video Call field and choose Yandex Telemost.
 3. Calendar gets a new meeting: the event shows the link, an Open button and SIP dial-in details.
 
@@ -38,7 +38,7 @@
   <img src="docs/calendar-event.png" width="390" alt="Event with a Telemost meeting link and SIP details">
 </p>
 
-The app does not need to stay open: Calendar starts the extension itself. The app lets you choose the waiting room setting for new meetings.
+Once you are signed in, you can quit the app: Calendar starts the extension itself. Keep the app installed, as the extension lives inside it. The app lets you choose the waiting room setting for new meetings.
 
 ## Requirements
 
@@ -48,7 +48,7 @@ The app does not need to stay open: Calendar starts the extension itself. The ap
 ## Install
 
 1. Download `TelemostCalendar.dmg` with the button above or from [Releases](https://github.com/roddylab/telemost-calendar/releases).
-2. Open the DMG and drag Telemost for Calendar to Applications.
+2. Open the DMG and drag Yandex Telemost integration for macOS Calendar to Applications.
 3. Open the app and click Sign in with Yandex.
 
 The app is signed with Developer ID and notarized by Apple, so macOS opens it without warnings.

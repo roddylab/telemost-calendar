@@ -8,13 +8,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telemost for Calendar"
+            "value": "Yandex Telemost integration for macOS Calendar"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Телемост для Календаря"
+            "value": "Интеграция Яндекс Телемост в календарь MacOS"
           }
         }
       }

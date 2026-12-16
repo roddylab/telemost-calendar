@@ -1,12 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "About Telemost for Calendar": {
+    "About %@": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "О программе «Телемост для Календаря»"
+            "value": "О программе «%@»"
           }
         }
       }
@@ -27,16 +27,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Календарь не смог добавить ссылку на Телемост"
-          }
-        }
-      }
-    },
-    "Calendar reads this setting every time you choose Yandex Telemost.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Календарь берёт эту настройку каждый раз, когда вы выбираете «Яндекс Телемост»."
           }
         }
       }
@@ -71,36 +61,6 @@
         }
       }
     },
-    "Copy Link": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопировать ссылку"
-          }
-        }
-      }
-    },
-    "Create Test Meeting": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Создать тестовую встречу"
-          }
-        }
-      }
-    },
-    "Debug": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отладка"
-          }
-        }
-      }
-    },
     "Dismiss": {
       "localizations": {
         "ru": {
@@ -131,62 +91,12 @@
         }
       }
     },
-    "How to use": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Как пользоваться"
-          }
-        }
-      }
-    },
-    "In Calendar, create an event, click the Location or Video Call field and choose Yandex Telemost. The event gets a new meeting link.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Создайте событие в Календаре, нажмите на поле «Место или видеовызов» и выберите «Яндекс Телемост». В событии появится новая ссылка на встречу."
-          }
-        }
-      }
-    },
-    "Manage access in your Yandex account": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Управлять доступом в аккаунте Яндекса"
-          }
-        }
-      }
-    },
-    "New meetings": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Новые встречи"
-          }
-        }
-      }
-    },
     "Off: everyone joins at once": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Выключен: все входят сразу"
-          }
-        }
-      }
-    },
-    "Open Calendar": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть Календарь"
           }
         }
       }
@@ -251,42 +161,12 @@
         }
       }
     },
-    "Telemost for Calendar": {
+    "Source Code on GitHub": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Телемост для Календаря"
-          }
-        }
-      }
-    },
-    "Telemost for Calendar on GitHub": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«Телемост для Календаря» на GitHub"
-          }
-        }
-      }
-    },
-    "Test link without Yandex": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тестовая ссылка без Яндекса"
-          }
-        }
-      }
-    },
-    "Unofficial app, not affiliated with Yandex.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Неофициальное приложение, не связано с Яндексом."
+            "value": "Исходный код на GitHub"
           }
         }
       }
@@ -327,6 +207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Яндекс открылся в браузере. Разрешите доступ и вставьте сюда код со страницы."
+          }
+        }
+      }
+    },
+    "You can quit the app: Calendar creates meeting links even when it is not running.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение можно закрыть: Календарь создаёт ссылки на встречи, даже когда оно не запущено."
           }
         }
       }

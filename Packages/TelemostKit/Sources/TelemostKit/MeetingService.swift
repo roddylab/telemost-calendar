@@ -1,7 +1,7 @@
 import Foundation
 
 /// Creates a Telemost meeting for the signed-in user: token, settings, API, one retry after a 401.
-/// The Calendar extension and the app's "Create test meeting" button both go through here.
+/// The Calendar extension creates every meeting through here.
 public struct MeetingService: Sendable {
     public let configuration: TelemostConfiguration
     public let tokens: TokenProvider

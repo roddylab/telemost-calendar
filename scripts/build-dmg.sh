@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Собирает «Телемост для Календаря» в DMG: build/release/TelemostCalendar.dmg.
+# Собирает «Интеграция Яндекс Телемост в календарь MacOS» в DMG: build/release/TelemostCalendar.dmg.
 #
 # Выпуск (так его запускает .github/workflows/release.yml), нужен сертификат Developer ID Application:
 #   VERSION=1.2.0 BUILD_NUMBER=42 scripts/build-dmg.sh
@@ -40,6 +40,8 @@ BUILD_NUMBER="${BUILD_NUMBER:-1}"
 TEAM_ID="${TEAM_ID:-$(setting DEVELOPMENT_TEAM)}"
 BUNDLE_ID_BASE="$(setting BUNDLE_ID_BASE)"
 OUT="$ROOT/build/release"
+# Имя бандла: PRODUCT_NAME приложения в project.yml.
+APP_NAME="Интеграция Яндекс Телемост в календарь MacOS"
 ARCHIVE="$OUT/TelemostCalendar.xcarchive"
 EXPORT="$OUT/export"
 DMG="$OUT/TelemostCalendar.dmg"
@@ -56,7 +58,7 @@ local)
   xcodebuild build \
     -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release \
     -derivedDataPath "$OUT/DerivedData" -quiet "${VERSION_SETTINGS[@]}"
-  cp -R "$OUT/DerivedData/Build/Products/Release/TelemostCalendar.app" "$EXPORT/"
+  cp -R "$OUT/DerivedData/Build/Products/Release/$APP_NAME.app" "$EXPORT/"
   ;;
 
 adhoc)
@@ -65,7 +67,7 @@ adhoc)
     -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release \
     -derivedDataPath "$OUT/DerivedData" -quiet "${VERSION_SETTINGS[@]}" \
     DEVELOPMENT_TEAM="$TEAM_ID" TM_KEYCHAIN_SHARING=NO CODE_SIGN_IDENTITY=-
-  cp -R "$OUT/DerivedData/Build/Products/Release/TelemostCalendar.app" "$EXPORT/"
+  cp -R "$OUT/DerivedData/Build/Products/Release/$APP_NAME.app" "$EXPORT/"
   ;;
 
 release)
@@ -111,12 +113,12 @@ PLIST
   else
     # Без профилей экспорт ничего не меняет: архив уже подписан нужным сертификатом
     # с hardened runtime и меткой времени, как того требует нотаризация.
-    cp -R "$ARCHIVE/Products/Applications/TelemostCalendar.app" "$EXPORT/"
+    cp -R "$ARCHIVE/Products/Applications/$APP_NAME.app" "$EXPORT/"
   fi
   ;;
 esac
 
-APP="$EXPORT/TelemostCalendar.app"
+APP="$EXPORT/$APP_NAME.app"
 echo "==> Проверка подписи приложения"
 codesign --verify --deep --strict --verbose=2 "$APP"
 codesign -dvv "$APP" 2>&1 | grep -E '^(Authority|TeamIdentifier|Signature|Timestamp)=' || true
@@ -125,7 +127,7 @@ codesign -d --entitlements - "$APP/Contents/PlugIns/ConferenceExtension.appex" >
 echo "==> DMG"
 DMGBUILD="${DMGBUILD:-$(command -v dmgbuild || true)}"
 [[ -n "$DMGBUILD" ]] || { echo "Нужен dmgbuild: pipx install dmgbuild (или pip3 install dmgbuild)" >&2; exit 1; }
-"$DMGBUILD" -s scripts/dmg/settings.py -D app="$APP" -D assets="$ROOT/scripts/dmg" "Телемост для Календаря" "$DMG"
+"$DMGBUILD" -s scripts/dmg/settings.py -D app="$APP" -D assets="$ROOT/scripts/dmg" "$APP_NAME" "$DMG"
 if [[ $MODE != adhoc ]]; then
   codesign --force --sign "$SIGN_IDENTITY" --timestamp "$DMG"
   codesign --verify --verbose=2 "$DMG"

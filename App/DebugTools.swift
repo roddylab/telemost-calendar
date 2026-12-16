@@ -4,9 +4,9 @@ import TelemostKit
 
 /// Checks for development builds, started from Terminal:
 ///
-///     TelemostCalendar.app/Contents/MacOS/TelemostCalendar -TMKeychainSelfTest
-///     TelemostCalendar.app/Contents/MacOS/TelemostCalendar -TMSeedFakeToken
-///     TelemostCalendar.app/Contents/MacOS/TelemostCalendar -TMFakeConference on|off
+///     "Интеграция Яндекс Телемост в календарь MacOS.app/Contents/MacOS/TelemostCalendar" -TMKeychainSelfTest
+///     "Интеграция Яндекс Телемост в календарь MacOS.app/Contents/MacOS/TelemostCalendar" -TMSeedFakeToken
+///     "Интеграция Яндекс Телемост в календарь MacOS.app/Contents/MacOS/TelemostCalendar" -TMFakeConference on|off
 ///
 /// The first writes, reads and deletes a keychain item in the shared access group.
 /// The second stores a token Yandex will reject, to walk the extension's sign-in-again path.

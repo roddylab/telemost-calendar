@@ -155,7 +155,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             build/release/TelemostCalendar.dmg \
             build/release/TelemostCalendar.dmg.sha256 \
-            --title "Телемост для Календаря $VERSION" \
+            --title "Интеграция Яндекс Телемост в календарь MacOS $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md"
 
       - name: Удалить временную связку ключей

@@ -67,11 +67,11 @@ extension TelemostError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notConfigured:
-            return L10n.string("error.notConfigured", "This build of Telemost for Calendar has no Yandex application ID.")
+            return L10n.string("error.notConfigured", "This build has no Yandex application ID.")
         case .notSignedIn:
-            return L10n.string("error.notSignedIn", "Sign in to Telemost for Calendar.")
+            return L10n.string("error.notSignedIn", "You are not signed in with Yandex.")
         case .reauthenticationRequired:
-            return L10n.string("error.reauthenticationRequired", "Sign in to Telemost for Calendar again.")
+            return L10n.string("error.reauthenticationRequired", "Your Yandex sign-in has expired or access was revoked.")
         case .restrictedToOrganizations:
             return L10n.string("error.restrictedToOrganizations", "Telemost meetings can only be created by Yandex 360 for Business accounts.")
         case .accessDenied(let message):
@@ -110,7 +110,7 @@ extension TelemostError: LocalizedError {
         case .notConfigured:
             return L10n.string("recovery.notConfigured", "Set YANDEX_CLIENT_ID in Config/Local.xcconfig and rebuild.")
         case .notSignedIn, .reauthenticationRequired:
-            return L10n.string("recovery.signIn", "Open the Telemost for Calendar app and sign in with Yandex.")
+            return L10n.string("recovery.signIn", "Open the Yandex Telemost integration for macOS Calendar app and sign in with Yandex.")
         case .restrictedToOrganizations:
             return L10n.string("recovery.business", "Sign in with your work account of Yandex 360 for Business.")
         default:
