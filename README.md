@@ -7,6 +7,16 @@
 <p align="center">В поле видеовызова Календаря macOS появляется «Яндекс Телемост». Выберите его, и в событии будет ссылка на новую встречу.</p>
 
 <p align="center">
+  <a href="https://github.com/roddylab/telemost-calendar/releases/latest/download/TelemostCalendar.dmg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/download-dark.svg">
+      <img src="docs/download-light.svg" alt="Скачать для macOS" height="56">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/roddylab/telemost-calendar" alt="Версия">
   <img src="https://img.shields.io/badge/macOS-13%2B-black" alt="macOS 13+">
   <img src="https://img.shields.io/github/license/roddylab/telemost-calendar" alt="Лицензия MIT">
 </p>
@@ -34,21 +44,11 @@
 
 ## Установка
 
-Готовая сборка с нотаризацией появится в [Releases](https://github.com/roddylab/telemost-calendar/releases). Пока приложение собирается из исходников, нужен Xcode 16 или новее:
+1. Скачайте `TelemostCalendar.dmg` кнопкой выше или со страницы [Releases](https://github.com/roddylab/telemost-calendar/releases).
+2. Откройте DMG и перетащите «Телемост для Календаря» в «Программы».
+3. Откройте приложение и нажмите «Войти через Яндекс».
 
-```bash
-git clone https://github.com/roddylab/telemost-calendar.git && cd telemost-calendar
-cp Config/Local.example.xcconfig Config/Local.xcconfig
-```
-
-Впишите в `Config/Local.xcconfig` свою команду разработчика (`DEVELOPMENT_TEAM`), затем:
-
-```bash
-xcodebuild -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release -derivedDataPath build build
-cp -R build/Build/Products/Release/TelemostCalendar.app /Applications/
-```
-
-Откройте «Телемост для Календаря» из «Программ» и нажмите «Войти через Яндекс».
+Приложение подписано Developer ID и нотаризовано Apple, поэтому macOS открывает его без предупреждений.
 
 ## Конфиденциальность
 
@@ -65,6 +65,12 @@ pluginkit -m -p com.apple.calendar.virtualconference
 **Календарь пишет «Время запроса истекло».** Так Календарь называет любую ошибку расширения. Если дело во входе или в типе аккаунта, сразу откроется приложение и объяснит, что сделать. Иначе проверьте интернет и нажмите «Повторить».
 
 ## Разработка
+
+Сборка из исходников (Xcode 16 или новее): скопируйте `Config/Local.example.xcconfig` в `Config/Local.xcconfig`, впишите свою команду разработчика (`DEVELOPMENT_TEAM`) и выполните:
+
+```bash
+xcodebuild -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release -derivedDataPath build build
+```
 
 Тесты: `swift test --package-path Packages/TelemostKit`. Структура проекта описана в `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). Тег `vX.Y.Z` собирает, подписывает и нотаризует DMG в GitHub Actions (`.github/workflows/release.yml`).
 

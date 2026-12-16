@@ -146,6 +146,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Релиз могли опубликовать вручную (scripts/build-dmg.sh и scripts/notarize.sh на своём Mac):
+          # тогда он остаётся как есть, а DMG этого запуска лежит в артефактах.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::notice::Релиз $GITHUB_REF_NAME уже опубликован, DMG этого запуска лежит в артефактах."
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" \
             build/release/TelemostCalendar.dmg \
             build/release/TelemostCalendar.dmg.sha256 \

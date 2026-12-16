@@ -7,6 +7,16 @@
 <p align="center">Adds Yandex Telemost to the video call field in macOS Calendar. Pick it, and the event gets a link to a new meeting.</p>
 
 <p align="center">
+  <a href="https://github.com/roddylab/telemost-calendar/releases/latest/download/TelemostCalendar.dmg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/download-dark-en.svg">
+      <img src="docs/download-light-en.svg" alt="Download for macOS" height="56">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/roddylab/telemost-calendar" alt="Release">
   <img src="https://img.shields.io/badge/macOS-13%2B-black" alt="macOS 13+">
   <img src="https://img.shields.io/github/license/roddylab/telemost-calendar" alt="MIT license">
 </p>
@@ -36,21 +46,11 @@ The app does not need to stay open: Calendar starts the extension itself. The ap
 
 ## Install
 
-A notarized build will appear in [Releases](https://github.com/roddylab/telemost-calendar/releases). For now, build from source with Xcode 16 or later:
+1. Download `TelemostCalendar.dmg` with the button above or from [Releases](https://github.com/roddylab/telemost-calendar/releases).
+2. Open the DMG and drag Telemost for Calendar to Applications.
+3. Open the app and click Sign in with Yandex.
 
-```bash
-git clone https://github.com/roddylab/telemost-calendar.git && cd telemost-calendar
-cp Config/Local.example.xcconfig Config/Local.xcconfig
-```
-
-Put your development team (`DEVELOPMENT_TEAM`) in `Config/Local.xcconfig`, then:
-
-```bash
-xcodebuild -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release -derivedDataPath build build
-cp -R build/Build/Products/Release/TelemostCalendar.app /Applications/
-```
-
-Open Telemost for Calendar from Applications and click Sign in with Yandex.
+The app is signed with Developer ID and notarized by Apple, so macOS opens it without warnings.
 
 ## Privacy
 
@@ -67,6 +67,12 @@ pluginkit -m -p com.apple.calendar.virtualconference
 **Calendar says the request timed out.** Calendar shows this for any extension error. If the cause is sign-in or the account type, the app opens right away and explains what to do. Otherwise check your connection and click Retry.
 
 ## Development
+
+To build from source (Xcode 16 or later), copy `Config/Local.example.xcconfig` to `Config/Local.xcconfig`, put your development team (`DEVELOPMENT_TEAM`) in it and run:
+
+```bash
+xcodebuild -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release -derivedDataPath build build
+```
 
 Tests: `swift test --package-path Packages/TelemostKit`. The project structure lives in `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). A `vX.Y.Z` tag builds, signs and notarizes the DMG in GitHub Actions (`.github/workflows/release.yml`).
 
