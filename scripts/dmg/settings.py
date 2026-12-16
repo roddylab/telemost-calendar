@@ -29,4 +29,5 @@ icon_locations = {
     app_name: (170, 200),
     "Applications": (490, 200),
 }
-hide_extensions = [app_name]
+# hide_extensions не нужен: Finder и так показывает имя приложения без .app. А флаг, который он
+# ставит на папку .app, строгая проверка подписи (codesign --strict) считает мусором в бандле.
