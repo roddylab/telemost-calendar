@@ -1,8 +1,10 @@
-# Тег v* собирает подписанный и нотаризованный DMG и публикует его в GitHub Releases
-# под постоянным именем TelemostCalendar.dmg (на Releases ведёт ссылка в README).
-# Запуск вручную (Actions → Release → Run workflow) собирает DMG без публикации: с подписью
-# Developer ID, если секреты заданы, иначе с подписью ad-hoc для проверки сборки.
-# DMG каждого запуска лежит в артефактах запуска.
+# Сборка DMG в GitHub Actions, только вручную: Actions → Release → Run workflow.
+# Запуск по тегу отключён: машину macOS на GitHub приходится ждать по 15 минут и дольше,
+# поэтому релизы собираются на Mac разработчика (раздел «Разработка» в README).
+# Запуск на теге vX.Y.Z (Use workflow from → тег) собирает подписанный и нотаризованный DMG и
+# публикует его в GitHub Releases под именем TelemostCalendar.dmg, если такого релиза ещё нет.
+# Запуск на ветке собирает DMG без публикации: с подписью Developer ID, если секреты заданы,
+# иначе с подписью ad-hoc. DMG каждого запуска лежит в артефактах запуска.
 #
 # Секреты репозитория:
 #   DEVELOPER_ID_P12_BASE64      сертификат Developer ID Application с ключом, .p12 в base64
@@ -15,8 +17,6 @@
 name: Release
 
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:

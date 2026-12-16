@@ -75,7 +75,7 @@ To build from source (Xcode 16 or later), copy `Config/Local.example.xcconfig` t
 xcodebuild -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release -derivedDataPath build build
 ```
 
-Tests: `swift test --package-path Packages/TelemostKit`. The project structure lives in `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). A `vX.Y.Z` tag builds, signs and notarizes the DMG in GitHub Actions (`.github/workflows/release.yml`).
+Tests: `swift test --package-path Packages/TelemostKit`. The project structure lives in `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). Releases are built on a Mac: `scripts/build-dmg.sh` signs the DMG with a Developer ID certificate, `scripts/notarize.sh` notarizes it, then `gh release create vX.Y.Z` publishes the DMG with the notes from CHANGELOG. In GitHub Actions the same build runs only by hand (`.github/workflows/release.yml`).
 
 ## Disclaimer
 

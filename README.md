@@ -73,7 +73,7 @@ pluginkit -m -p com.apple.calendar.virtualconference
 xcodebuild -project TelemostCalendar.xcodeproj -scheme TelemostCalendar -configuration Release -derivedDataPath build build
 ```
 
-Тесты: `swift test --package-path Packages/TelemostKit`. Структура проекта описана в `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). Тег `vX.Y.Z` собирает, подписывает и нотаризует DMG в GitHub Actions (`.github/workflows/release.yml`).
+Тесты: `swift test --package-path Packages/TelemostKit`. Структура проекта описана в `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). Выпуск собирается на Mac: `scripts/build-dmg.sh` подписывает DMG сертификатом Developer ID, `scripts/notarize.sh` нотаризует его, затем `gh release create vX.Y.Z` публикует DMG с текстом из CHANGELOG. В GitHub Actions та же сборка запускается только вручную (`.github/workflows/release.yml`).
 
 ## Оговорка
 
