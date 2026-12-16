@@ -13,3 +13,4 @@
 - Интерфейс на русском и английском.
 - OAuth-приложение «Телемост для Календаря MacOS» (client_id в `Config/Shared.xcconfig`), Redirect URI `telemostcal://oauth` и запасной `https://oauth.yandex.ru/verification_code`.
 - Сборка DMG (`scripts/build-dmg.sh`), нотаризация (`scripts/notarize.sh`), CI и выпуск по тегу в GitHub Actions.
+- Выпуск без профилей Developer ID: токен хранится в файле в контейнере группы приложений. Ручной запуск Release в GitHub Actions собирает DMG без публикации, без секретов с подписью ad-hoc.

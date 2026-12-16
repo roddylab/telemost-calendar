@@ -1,18 +1,23 @@
 # Тег v* собирает подписанный и нотаризованный DMG и публикует его в GitHub Releases
 # под постоянным именем TelemostCalendar.dmg (на Releases ведёт ссылка в README).
+# Запуск вручную (Actions → Release → Run workflow) собирает DMG без публикации: с подписью
+# Developer ID, если секреты заданы, иначе с подписью ad-hoc для проверки сборки.
+# DMG каждого запуска лежит в артефактах запуска.
 #
 # Секреты репозитория:
 #   DEVELOPER_ID_P12_BASE64      сертификат Developer ID Application с ключом, .p12 в base64
 #   DEVELOPER_ID_P12_PASSWORD    пароль от .p12
-#   APP_PROFILE_BASE64           профиль Developer ID приложения (.provisionprofile) в base64
-#   EXTENSION_PROFILE_BASE64     профиль Developer ID расширения (.provisionprofile) в base64
 #   ASC_KEY_ID, ASC_ISSUER_ID    ключ App Store Connect API для notarytool
 #   ASC_KEY_P8_BASE64            файл ключа .p8 в base64
+# Необязательно, для общей Связки ключей вместо файла в контейнере группы:
+#   APP_PROFILE_BASE64           профиль Developer ID приложения (.provisionprofile) в base64
+#   EXTENSION_PROFILE_BASE64     профиль Developer ID расширения (.provisionprofile) в base64
 name: Release
 
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -21,20 +26,37 @@ jobs:
   release:
     runs-on: macos-15
     timeout-minutes: 60
+    env:
+      HAS_SIGNING: ${{ secrets.DEVELOPER_ID_P12_BASE64 != '' }}
+      HAS_PROFILES: ${{ secrets.APP_PROFILE_BASE64 != '' && secrets.EXTENSION_PROFILE_BASE64 != '' }}
+      IS_TAG: ${{ github.ref_type == 'tag' }}
     steps:
       - uses: actions/checkout@v4
 
-      # Контекст runner недоступен в env уровня задачи, поэтому путь к связке ключей задаётся здесь.
-      - name: Версия из тега
+      - name: Секреты для выпуска
+        if: env.IS_TAG == 'true' && env.HAS_SIGNING != 'true'
         run: |
-          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          echo "::error::Для выпуска нужны секреты DEVELOPER_ID_P12_BASE64, DEVELOPER_ID_P12_PASSWORD, ASC_KEY_ID, ASC_ISSUER_ID и ASC_KEY_P8_BASE64 (см. начало release.yml)."
+          exit 1
+
+      # Контекст runner недоступен в env уровня задачи, поэтому путь к связке ключей задаётся здесь.
+      - name: Версия
+        run: |
+          if [[ "$IS_TAG" == true ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(grep -E '^MARKETING_VERSION *=' Config/Shared.xcconfig | sed -E 's/^[^=]+= *//')"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "BUILD_NUMBER=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
           echo "KEYCHAIN=$RUNNER_TEMP/signing.keychain-db" >> "$GITHUB_ENV"
+          echo "Версия $VERSION, сборка $GITHUB_RUN_NUMBER, подпись Developer ID: $HAS_SIGNING, профили: $HAS_PROFILES"
 
       - name: Тесты TelemostKit
         run: swift test --package-path Packages/TelemostKit
 
       - name: Сертификат во временную связку ключей
+        if: env.HAS_SIGNING == 'true'
         env:
           P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
           P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
@@ -52,6 +74,7 @@ jobs:
           security find-identity -v -p codesigning "$KEYCHAIN"
 
       - name: Профили Developer ID
+        if: env.HAS_SIGNING == 'true' && env.HAS_PROFILES == 'true'
         env:
           APP_PROFILE_BASE64: ${{ secrets.APP_PROFILE_BASE64 }}
           EXTENSION_PROFILE_BASE64: ${{ secrets.EXTENSION_PROFILE_BASE64 }}
@@ -76,9 +99,16 @@ jobs:
         run: pipx install dmgbuild
 
       - name: Сборка и DMG
-        run: scripts/build-dmg.sh
+        run: |
+          if [[ "$HAS_SIGNING" == true ]]; then
+            scripts/build-dmg.sh
+          else
+            echo "::warning::Секретов Developer ID нет: DMG с подписью ad-hoc, только для проверки сборки."
+            scripts/build-dmg.sh --adhoc
+          fi
 
       - name: Нотаризация
+        if: env.HAS_SIGNING == 'true'
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -89,7 +119,17 @@ jobs:
           scripts/notarize.sh build/release/TelemostCalendar.dmg
           rm "$ASC_KEY_PATH"
 
+      - name: DMG в артефакты запуска
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelemostCalendar-${{ env.VERSION }}-${{ github.run_number }}
+          path: |
+            build/release/TelemostCalendar.dmg
+            build/release/TelemostCalendar.dmg.sha256
+          if-no-files-found: error
+
       - name: Текст релиза из CHANGELOG.md
+        if: env.IS_TAG == 'true'
         run: |
           awk -v version="$VERSION" '
             $0 ~ "^## \\[" version "\\]" { found = 1; next }
@@ -97,11 +137,12 @@ jobs:
             found { print }
           ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           if [[ ! -s "$RUNNER_TEMP/notes.md" ]]; then
-            echo "В CHANGELOG.md нет раздела [$VERSION]" >&2
+            echo "::error::В CHANGELOG.md нет раздела [$VERSION]"
             exit 1
           fi
 
       - name: Публикация в GitHub Releases
+        if: env.IS_TAG == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -112,5 +153,5 @@ jobs:
             --notes-file "$RUNNER_TEMP/notes.md"
 
       - name: Удалить временную связку ключей
-        if: always()
+        if: always() && env.HAS_SIGNING == 'true'
         run: security delete-keychain "$KEYCHAIN" || true
