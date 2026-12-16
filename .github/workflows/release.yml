@@ -1,5 +1,5 @@
 # Тег v* собирает подписанный и нотаризованный DMG и публикует его в GitHub Releases
-# под постоянным именем TelemostCalendar.dmg (на него ведёт кнопка «Скачать» в README).
+# под постоянным именем TelemostCalendar.dmg (на Releases ведёт ссылка в README).
 #
 # Секреты репозитория:
 #   DEVELOPER_ID_P12_BASE64      сертификат Developer ID Application с ключом, .p12 в base64
@@ -21,15 +21,15 @@ jobs:
   release:
     runs-on: macos-15
     timeout-minutes: 60
-    env:
-      KEYCHAIN: ${{ runner.temp }}/signing.keychain-db
     steps:
       - uses: actions/checkout@v4
 
+      # Контекст runner недоступен в env уровня задачи, поэтому путь к связке ключей задаётся здесь.
       - name: Версия из тега
         run: |
           echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
           echo "BUILD_NUMBER=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          echo "KEYCHAIN=$RUNNER_TEMP/signing.keychain-db" >> "$GITHUB_ENV"
 
       - name: Тесты TelemostKit
         run: swift test --package-path Packages/TelemostKit
