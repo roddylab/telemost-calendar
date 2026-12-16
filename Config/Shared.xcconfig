@@ -2,7 +2,7 @@
 // Свои значения (команда, идентификаторы, client_id форка) кладите в Config/Local.xcconfig:
 // он подключается в конце этого файла и не попадает в git. Образец: Config/Local.example.xcconfig.
 
-MARKETING_VERSION = 0.1.0
+MARKETING_VERSION = 0.2.0
 CURRENT_PROJECT_VERSION = 1
 
 // Команда разработчика Apple и идентификаторы.
