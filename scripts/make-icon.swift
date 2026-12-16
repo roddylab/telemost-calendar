@@ -19,8 +19,7 @@ func color(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
 }
 
 /// Draws the icon on a 1024-point canvas scaled to `size` pixels.
-/// Flat style in the app's own palette: a white video camera on deep navy says "video meetings",
-/// the red arch bridge inside it stands for "most" in "Telemost".
+/// Flat style in the app's own palette: a white video camera on a red background.
 func drawIcon(size: Int) -> NSBitmapImageRep {
     let rep = NSBitmapImageRep(
         bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size,
@@ -33,67 +32,43 @@ func drawIcon(size: Int) -> NSBitmapImageRep {
     let ctx = NSGraphicsContext.current!.cgContext
     ctx.scaleBy(x: CGFloat(size) / 1024, y: CGFloat(size) / 1024)
 
-    let navy = color(0x1C2554)
-    let red = color(0xF2362F)
     let white = NSColor.white
 
     // Body: the macOS icon grid leaves 100 points around an 824-point rounded square.
-    let body = NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 185, yRadius: 185)
+    let bodyRect = NSRect(x: 100, y: 100, width: 824, height: 824)
+    let body = NSBezierPath(roundedRect: bodyRect, xRadius: 185, yRadius: 185)
     NSGraphicsContext.saveGraphicsState()
     let shadow = NSShadow()
     shadow.shadowColor = NSColor.black.withAlphaComponent(0.22)
     shadow.shadowBlurRadius = 20
     shadow.shadowOffset = NSSize(width: 0, height: -8)
     shadow.set()
-    navy.setFill()
+    color(0xE0342F).setFill()
     body.fill()
+    NSGraphicsContext.restoreGraphicsState()
+
+    // A slight vertical shade keeps the flat red from looking dull next to other Dock icons.
+    NSGraphicsContext.saveGraphicsState()
+    body.addClip()
+    NSGradient(colors: [color(0xF2524A), color(0xD62A26)])!.draw(in: bodyRect, angle: -90)
     NSGraphicsContext.restoreGraphicsState()
 
     // Camera body.
     white.setFill()
-    let camera = NSRect(x: 190, y: 318, width: 474, height: 388)
-    NSBezierPath(roundedRect: camera, xRadius: 100, yRadius: 100).fill()
+    NSBezierPath(roundedRect: NSRect(x: 180, y: 318, width: 474, height: 388), xRadius: 100, yRadius: 100).fill()
 
     // Camera lens hood: a trapezoid with rounded corners.
     let hood = NSBezierPath()
-    hood.move(to: NSPoint(x: 700, y: 446))
-    hood.line(to: NSPoint(x: 820, y: 368))
-    hood.line(to: NSPoint(x: 820, y: 656))
-    hood.line(to: NSPoint(x: 700, y: 578))
+    hood.move(to: NSPoint(x: 690, y: 446))
+    hood.line(to: NSPoint(x: 810, y: 368))
+    hood.line(to: NSPoint(x: 810, y: 656))
+    hood.line(to: NSPoint(x: 690, y: 578))
     hood.close()
     hood.lineJoinStyle = .round
     hood.lineWidth = 56
     white.setStroke()
     hood.stroke()
     hood.fill()
-
-    // Red arch bridge inside the camera body.
-    let center = NSPoint(x: 427, y: 468)
-    let radius: CGFloat = 150
-    let stroke: CGFloat = 40
-
-    let hangers = NSBezierPath()
-    hangers.lineWidth = 22
-    for x in [355.0, 427.0, 499.0] {
-        let dx = x - center.x
-        let inner = center.y + sqrt(pow(radius - stroke / 2, 2) - dx * dx)
-        hangers.move(to: NSPoint(x: x, y: 470))
-        hangers.line(to: NSPoint(x: x, y: inner + 4))
-    }
-    red.setStroke()
-    hangers.stroke()
-
-    let arch = NSBezierPath()
-    arch.appendArc(withCenter: center, radius: radius, startAngle: 0, endAngle: 180)
-    arch.lineWidth = stroke
-    arch.lineCapStyle = .round
-    arch.stroke()
-
-    red.setFill()
-    NSBezierPath(roundedRect: NSRect(x: 252, y: 444, width: 350, height: 46), xRadius: 23, yRadius: 23).fill()
-    for x in [296.0, 526.0] {
-        NSBezierPath(roundedRect: NSRect(x: x, y: 380, width: 32, height: 90), xRadius: 16, yRadius: 16).fill()
-    }
 
     NSGraphicsContext.restoreGraphicsState()
     return rep

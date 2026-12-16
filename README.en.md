@@ -38,7 +38,7 @@ The app does not need to stay open: Calendar starts the extension itself when yo
 
 1. Create an event in Calendar.
 2. Click the Location or Video Call field and choose Yandex Telemost.
-3. The event gets a `https://telemost.yandex.ru/j/…` link, a Join button and SIP details.
+3. The event gets a meeting link (for Yandex 360 accounts it looks like `https://telemost.360.yandex.ru/j/…`), a Join button and SIP details.
 
 Every pick creates a new meeting, even if the event is not saved afterwards. That is harmless: empty meetings bother no one.
 

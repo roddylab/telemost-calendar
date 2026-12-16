@@ -11,15 +11,11 @@ final class WebAuthenticator: NSObject, ASWebAuthenticationPresentationContextPr
         defer { session = nil }
         return try await withCheckedThrowingContinuation { continuation in
             let resume = ResumeOnce(continuation)
-            let session = ASWebAuthenticationSession(url: url, callbackURLScheme: callbackScheme) { callbackURL, error in
-                if let callbackURL {
-                    resume.resume(returning: callbackURL)
-                } else if let error = error as? ASWebAuthenticationSessionError, error.code == .canceledLogin {
-                    resume.resume(throwing: TelemostError.authorizationCancelled)
-                } else {
-                    resume.resume(throwing: error ?? TelemostError.invalidResponse)
-                }
-            }
+            let session = ASWebAuthenticationSession(
+                url: url,
+                callbackURLScheme: callbackScheme,
+                completionHandler: Self.completionHandler(resuming: resume)
+            )
             session.presentationContextProvider = self
             // Reuse the browser's Yandex sign-in when there is one.
             session.prefersEphemeralWebBrowserSession = false
@@ -34,10 +30,30 @@ final class WebAuthenticator: NSObject, ASWebAuthenticationPresentationContextPr
         session?.cancel()
     }
 
+    /// The session calls this from its own XPC queue, not the main thread. Made outside the main actor,
+    /// so Swift does not insert a main-thread check that stops the app when the redirect arrives.
+    private nonisolated static func completionHandler(
+        resuming resume: ResumeOnce
+    ) -> @Sendable (URL?, (any Error)?) -> Void {
+        { callbackURL, error in
+            if let callbackURL {
+                resume.resume(returning: callbackURL)
+            } else if let error = error as? ASWebAuthenticationSessionError, error.code == .canceledLogin {
+                resume.resume(throwing: TelemostError.authorizationCancelled)
+            } else {
+                resume.resume(throwing: error ?? TelemostError.invalidResponse)
+            }
+        }
+    }
+
     nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        MainActor.assumeIsolated {
+        let anchor: @MainActor () -> ASPresentationAnchor = {
             NSApp.keyWindow ?? NSApp.windows.first { $0.isVisible } ?? ASPresentationAnchor()
         }
+        if Thread.isMainThread {
+            return MainActor.assumeIsolated(anchor)
+        }
+        return DispatchQueue.main.sync { MainActor.assumeIsolated(anchor) }
     }
 }
 

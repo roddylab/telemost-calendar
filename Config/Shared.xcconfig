@@ -16,7 +16,7 @@ BUNDLE_ID_BASE = com.roddylab.telemost-calendar
 APP_GROUP_ID = $(DEVELOPMENT_TEAM).$(BUNDLE_ID_BASE)
 
 // OAuth-приложение Яндекса официальной сборки. client_id публичный, секрет не нужен (PKCE).
-YANDEX_CLIENT_ID =
+YANDEX_CLIENT_ID = 5e905fc86e5443c38d33d2bf125e4b60
 // Redirect URI, указанный в OAuth-приложении. «/$()/» нужен, потому что «//» в xcconfig начинает комментарий.
 // Своя схема (telemostcal://oauth) даёт вход в одно касание; https://oauth.yandex.ru/verification_code
 // показывает код, который пользователь вставляет в окно приложения.
