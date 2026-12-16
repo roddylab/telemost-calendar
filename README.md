@@ -18,6 +18,7 @@
 <p align="center">
   <img src="https://img.shields.io/github/v/release/roddylab/telemost-calendar" alt="Версия">
   <img src="https://img.shields.io/badge/macOS-13%2B-black" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/Apple%20Silicon%20%7C%20Intel-universal-blue" alt="Apple Silicon и Intel">
   <img src="https://img.shields.io/github/license/roddylab/telemost-calendar" alt="Лицензия MIT">
 </p>
 
@@ -39,7 +40,7 @@
 
 ## Требования
 
-- macOS 13 Ventura или новее.
+- macOS 13 Ventura или новее, Mac на Apple Silicon или Intel: сборка универсальная.
 - Рабочий аккаунт Яндекс 360 для бизнеса. Для личных аккаунтов API Телемоста отвечает ошибкой `ApiRestrictedToOrganizations`.
 
 ## Установка

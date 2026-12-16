@@ -18,6 +18,7 @@
 <p align="center">
   <img src="https://img.shields.io/github/v/release/roddylab/telemost-calendar" alt="Release">
   <img src="https://img.shields.io/badge/macOS-13%2B-black" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/Apple%20Silicon%20%7C%20Intel-universal-blue" alt="Apple Silicon and Intel">
   <img src="https://img.shields.io/github/license/roddylab/telemost-calendar" alt="MIT license">
 </p>
 
@@ -41,7 +42,7 @@ The app does not need to stay open: Calendar starts the extension itself. The ap
 
 ## Requirements
 
-- macOS 13 Ventura or later.
+- macOS 13 Ventura or later on an Apple Silicon or Intel Mac: the build is universal.
 - A Yandex 360 for Business work account. For personal accounts the Telemost API returns `ApiRestrictedToOrganizations`.
 
 ## Install
