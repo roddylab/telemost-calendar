@@ -1,0 +1,25 @@
+/* Errors the user sees in Calendar and in the app */
+"error.notConfigured" = "This build of Telemost for Calendar has no Yandex application ID.";
+"error.notSignedIn" = "Sign in to Telemost for Calendar.";
+"error.reauthenticationRequired" = "Sign in to Telemost for Calendar again.";
+"error.restrictedToOrganizations" = "Telemost meetings can only be created by Yandex 360 for Business accounts.";
+"error.accessDenied" = "Yandex denied access to Telemost.";
+"error.rateLimited" = "Too many requests to Telemost. Try again in a minute.";
+"error.offline" = "No connection to Yandex. Check the internet connection.";
+"error.timeout" = "Yandex did not answer in time. Try again.";
+"error.server" = "Telemost could not create the meeting.";
+"error.invalidResponse" = "Unexpected answer from Yandex.";
+"error.badCode" = "The confirmation code is wrong or expired. Sign in again.";
+"error.oauth" = "Yandex sign-in failed.";
+"error.stateMismatch" = "The sign-in response does not belong to this request. Sign in again.";
+"error.cancelled" = "Sign-in was cancelled.";
+"error.keychain" = "Could not access the keychain.";
+"recovery.notConfigured" = "Set YANDEX_CLIENT_ID in Config/Local.xcconfig and rebuild.";
+"recovery.signIn" = "Open the Telemost for Calendar app and sign in with Yandex.";
+"recovery.business" = "Sign in with your work account of Yandex 360 for Business.";
+
+/* What the extension hands to Calendar */
+"conference.title" = "Yandex Telemost";
+"conference.sipLinkTitle" = "Join via SIP";
+"conference.sipDetails" = "SIP meeting ID: %@";
+"roomType.title" = "Yandex Telemost";

@@ -1,0 +1,7 @@
+{
+  "token_type": "bearer",
+  "access_token": "AQAAAACy1C6ZAAAAfa6vDLuItEy8pg-iIpnDxIs",
+  "expires_in": 31536000,
+  "refresh_token": "1:GN686QVt0mmakDd9:A4pYuW9LGk0_UnlrMIWklkAuJkUWbq27loFekJVmSYrdfzdePBy7:A-2dHOmBxiXgajnD-kYOwQ",
+  "scope": "telemost-api:conferences.create"
+}

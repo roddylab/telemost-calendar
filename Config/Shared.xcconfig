@@ -1,0 +1,48 @@
+// Общие настройки сборки «Телемоста для Календаря».
+// Свои значения (команда, идентификаторы, client_id форка) кладите в Config/Local.xcconfig:
+// он подключается в конце этого файла и не попадает в git. Образец: Config/Local.example.xcconfig.
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Команда разработчика Apple и идентификаторы.
+DEVELOPMENT_TEAM = 4DG7864JTF
+BUNDLE_ID_BASE = com.roddylab.telemost-calendar
+
+// Группа приложений с префиксом команды: в ней настройки. Та же строка служит группой доступа
+// к Связке ключей (keychain-access-groups), где лежат токены. Общая группа Связки ключей на macOS
+// требует профиля обеспечения: для разработки его создаёт автоматическая подпись Xcode,
+// для релиза нужны профили Developer ID (см. README, раздел о сборке).
+APP_GROUP_ID = $(DEVELOPMENT_TEAM).$(BUNDLE_ID_BASE)
+
+// OAuth-приложение Яндекса официальной сборки. client_id публичный, секрет не нужен (PKCE).
+YANDEX_CLIENT_ID =
+// Redirect URI, указанный в OAuth-приложении. «/$()/» нужен, потому что «//» в xcconfig начинает комментарий.
+// Своя схема (telemostcal://oauth) даёт вход в одно касание; https://oauth.yandex.ru/verification_code
+// показывает код, который пользователь вставляет в окно приложения.
+YANDEX_REDIRECT_URI = telemostcal:/$()/oauth
+
+// Токены в общей группе Связки ключей. NO только для сборок без профиля обеспечения
+// (форк без аккаунта разработчика, аккаунт с непринятым соглашением): тогда права берутся
+// из *-Unprovisioned.entitlements, а токен хранится в файле в контейнере группы приложений.
+TM_KEYCHAIN_SHARING = YES
+TM_ENTITLEMENTS_SUFFIX = $(TM_ENTITLEMENTS_SUFFIX_$(TM_KEYCHAIN_SHARING))
+TM_ENTITLEMENTS_SUFFIX_YES =
+TM_ENTITLEMENTS_SUFFIX_NO = -Unprovisioned
+
+// Подпись. Для разработки: автоматическая подпись Apple Development, Xcode сам создаёт профили.
+// Без общей Связки ключей профиль не нужен, и подпись ручная. Релиз подписывается
+// Developer ID Application с профилями Developer ID: это делает scripts/build-dmg.sh.
+CODE_SIGN_STYLE = $(TM_SIGN_STYLE_$(TM_KEYCHAIN_SHARING))
+TM_SIGN_STYLE_YES = Automatic
+TM_SIGN_STYLE_NO = Manual
+CODE_SIGN_IDENTITY = Apple Development
+// Имена профилей Developer ID для релиза; scripts/build-dmg.sh передаёт их из окружения.
+TM_APP_PROFILE =
+TM_EXTENSION_PROFILE =
+ENABLE_HARDENED_RUNTIME = YES
+
+MACOSX_DEPLOYMENT_TARGET = 13.0
+SWIFT_VERSION = 6.0
+
+#include? "Local.xcconfig"

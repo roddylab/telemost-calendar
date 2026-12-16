@@ -1,0 +1,24 @@
+# Сборка
+build/
+DerivedData/
+*.xcarchive
+*.dmg
+.build/
+.swiftpm/
+
+# Личные настройки сборки
+Config/Local.xcconfig
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Секреты, которые не должны попасть в git
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+.DS_Store

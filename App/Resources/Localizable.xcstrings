@@ -1,0 +1,356 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "About Telemost for Calendar": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О программе «Телемост для Календаря»"
+          }
+        }
+      }
+    },
+    "As set by the organization": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как в настройках организации"
+          }
+        }
+      }
+    },
+    "Calendar could not add a Telemost link": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Календарь не смог добавить ссылку на Телемост"
+          }
+        }
+      }
+    },
+    "Calendar reads this setting every time you choose Yandex Telemost.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Календарь берёт эту настройку каждый раз, когда вы выбираете «Яндекс Телемост»."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        }
+      }
+    },
+    "Confirmation code": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код подтверждения"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить"
+          }
+        }
+      }
+    },
+    "Copy Link": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать ссылку"
+          }
+        }
+      }
+    },
+    "Create Test Meeting": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать тестовую встречу"
+          }
+        }
+      }
+    },
+    "Debug": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отладка"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть"
+          }
+        }
+      }
+    },
+    "For everyone except organizers": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для всех, кроме организаторов"
+          }
+        }
+      }
+    },
+    "For guests: employees join at once": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для гостей: сотрудники входят сразу"
+          }
+        }
+      }
+    },
+    "How to use": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как пользоваться"
+          }
+        }
+      }
+    },
+    "In Calendar, create an event, click the Location or Video Call field and choose Yandex Telemost. The event gets a new meeting link.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создайте событие в Календаре, нажмите на поле «Место или видеовызов» и выберите «Яндекс Телемост». В событии появится новая ссылка на встречу."
+          }
+        }
+      }
+    },
+    "Manage access in your Yandex account": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Управлять доступом в аккаунте Яндекса"
+          }
+        }
+      }
+    },
+    "New meetings": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новые встречи"
+          }
+        }
+      }
+    },
+    "Off: everyone joins at once": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выключен: все входят сразу"
+          }
+        }
+      }
+    },
+    "Open Calendar": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть Календарь"
+          }
+        }
+      }
+    },
+    "Open the page again": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть страницу ещё раз"
+          }
+        }
+      }
+    },
+    "Sign Out": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выйти"
+          }
+        }
+      }
+    },
+    "Sign in with Yandex": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти через Яндекс"
+          }
+        }
+      }
+    },
+    "Sign in with Yandex so that Calendar can add Telemost links to events.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите через Яндекс, чтобы Календарь добавлял в события ссылки на Телемост."
+          }
+        }
+      }
+    },
+    "Signed in": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вход выполнен"
+          }
+        }
+      }
+    },
+    "Signed in as %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы вошли как %@"
+          }
+        }
+      }
+    },
+    "Telemost for Calendar": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Телемост для Календаря"
+          }
+        }
+      }
+    },
+    "Telemost for Calendar on GitHub": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Телемост для Календаря» на GitHub"
+          }
+        }
+      }
+    },
+    "Test link without Yandex": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестовая ссылка без Яндекса"
+          }
+        }
+      }
+    },
+    "Unofficial app, not affiliated with Yandex.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неофициальное приложение, не связано с Яндексом."
+          }
+        }
+      }
+    },
+    "Unofficial app, not affiliated with Yandex. Yandex and Telemost are trademarks of their owners.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неофициальное приложение, не связано с Яндексом. Яндекс и Телемост — товарные знаки их владельцев."
+          }
+        }
+      }
+    },
+    "Waiting for Yandex…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ждём ответа Яндекса…"
+          }
+        }
+      }
+    },
+    "Waiting room": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зал ожидания"
+          }
+        }
+      }
+    },
+    "Yandex has opened in the browser. Allow access, then paste the code from the page here.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яндекс открылся в браузере. Разрешите доступ и вставьте сюда код со страницы."
+          }
+        }
+      }
+    },
+    "You need a work account of Yandex 360 for Business: Telemost does not create meetings through its API for personal Yandex accounts.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужен рабочий аккаунт Яндекс 360 для бизнеса: для личных аккаунтов Яндекса Телемост не создаёт встречи через API."
+          }
+        }
+      }
+    },
+    "Your sign-in has expired or access was revoked. Sign in again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вход истёк или доступ отозван. Войдите заново."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

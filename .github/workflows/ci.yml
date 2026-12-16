@@ -1,0 +1,35 @@
+# На каждый pull request и push в main: тесты TelemostKit и сборка без подписи.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версия Xcode
+        run: xcodebuild -version
+
+      - name: Тесты TelemostKit
+        run: swift test --package-path Packages/TelemostKit
+
+      - name: Сборка приложения и расширения без подписи
+        run: |
+          xcodebuild build \
+            -project TelemostCalendar.xcodeproj \
+            -scheme TelemostCalendar \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            -quiet

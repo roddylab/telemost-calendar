@@ -1,0 +1,5 @@
+{
+  "error": "ConferenceAccessForbidden",
+  "message": "Access forbidden",
+  "description": "Requested conference access forbidden"
+}
