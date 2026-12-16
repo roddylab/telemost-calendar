@@ -31,21 +31,26 @@ final class ConferenceProvider: EKVirtualConferenceProvider {
         let service = MeetingService.live(requestTimeout: 10)
         Self.log.info("Creating a Telemost meeting for room type \(identifier, privacy: .public)")
 
+        // A static call, so the task does not capture the (non-Sendable) provider: Swift 6.1 rejects that.
         Task {
-            do {
-                let conference = try await withTimeout(seconds: Self.timeout) {
-                    try await Self.conference(using: service)
-                }
-                Self.log.info("Meeting \(conference.id, privacy: .private) created")
-                completion.handler(Self.descriptor(for: conference), nil)
-            } catch {
-                let telemostError = error as? TelemostError
-                Self.log.error("Meeting not created: \(String(describing: telemostError ?? error), privacy: .public)")
-                if let telemostError, telemostError.needsUserAttention {
-                    Self.askUserToFix(telemostError, settings: service.settings)
-                }
-                completion.handler(nil, Self.calendarError(error))
+            await ConferenceProvider.createMeeting(using: service, completion: completion)
+        }
+    }
+
+    private static func createMeeting(using service: MeetingService, completion: Completion) async {
+        do {
+            let conference = try await withTimeout(seconds: timeout) {
+                try await ConferenceProvider.conference(using: service)
             }
+            log.info("Meeting \(conference.id, privacy: .private) created")
+            completion.handler(descriptor(for: conference), nil)
+        } catch {
+            let telemostError = error as? TelemostError
+            log.error("Meeting not created: \(String(describing: telemostError ?? error), privacy: .public)")
+            if let telemostError, telemostError.needsUserAttention {
+                askUserToFix(telemostError, settings: service.settings)
+            }
+            completion.handler(nil, calendarError(error))
         }
     }
 
