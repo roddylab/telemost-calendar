@@ -58,15 +58,32 @@ struct ContentView: View {
 private struct Header: View {
     /// Read from the bundle itself: `NSApp.applicationIconImage` comes from the system icon cache,
     /// which can keep showing an older icon after an update until macOS refreshes it.
-    @MainActor private static let icon: NSImage =
+    @MainActor private static let icon: NSImage = croppedToBody(
         Bundle.main.url(forResource: "AppIcon", withExtension: "icns").flatMap(NSImage.init(contentsOf:))
-        ?? NSApp.applicationIconImage
+            ?? NSApp.applicationIconImage
+    )
+
+    /// The macOS icon grid leaves 100 of 1024 points empty around the rounded square;
+    /// in the header only the square itself is shown.
+    private static func croppedToBody(_ image: NSImage) -> NSImage {
+        let inset: CGFloat = 100.0 / 1024.0
+        let source = NSRect(
+            x: image.size.width * inset,
+            y: image.size.height * inset,
+            width: image.size.width * (1 - 2 * inset),
+            height: image.size.height * (1 - 2 * inset)
+        )
+        return NSImage(size: NSSize(width: 256, height: 256), flipped: false) { rect in
+            image.draw(in: rect, from: source, operation: .sourceOver, fraction: 1)
+            return true
+        }
+    }
 
     var body: some View {
         HStack(spacing: 14) {
             Image(nsImage: Self.icon)
                 .resizable()
-                .frame(width: 56, height: 56)
+                .frame(width: 48, height: 48)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Telemost for Calendar")
                     .font(.title2.weight(.semibold))

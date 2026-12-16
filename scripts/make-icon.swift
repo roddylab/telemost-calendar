@@ -37,15 +37,8 @@ func drawIcon(size: Int) -> NSBitmapImageRep {
     // Body: the macOS icon grid leaves 100 points around an 824-point rounded square.
     let bodyRect = NSRect(x: 100, y: 100, width: 824, height: 824)
     let body = NSBezierPath(roundedRect: bodyRect, xRadius: 185, yRadius: 185)
-    NSGraphicsContext.saveGraphicsState()
-    let shadow = NSShadow()
-    shadow.shadowColor = NSColor.black.withAlphaComponent(0.22)
-    shadow.shadowBlurRadius = 20
-    shadow.shadowOffset = NSSize(width: 0, height: -8)
-    shadow.set()
-    color(0xE0342F).setFill()
-    body.fill()
-    NSGraphicsContext.restoreGraphicsState()
+    // No drop shadow: a baked-in shadow shows as a grey halo wherever the icon sits on a light
+    // background, such as the app's own window header.
 
     // A slight vertical shade keeps the flat red from looking dull next to other Dock icons.
     NSGraphicsContext.saveGraphicsState()
